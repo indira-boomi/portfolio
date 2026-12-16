@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOOMI Studio — детская 3D-анимация и монтаж под ключ</title>
+<style>
+  :root{
+    --ink:#1f2a44; --accent:#ff6b35; --accent2:#ffc93c; --bg:#fff8ef; --card:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+  header{background:linear-gradient(135deg,#ffe9d2 0%,#fff8ef 60%); padding:56px 0 40px; text-align:center}
+  .badge{display:inline-block; background:var(--accent); color:#fff; border-radius:999px; padding:6px 18px; font-size:14px; letter-spacing:.5px}
+  h1{font-size:42px; margin:18px 0 10px; line-height:1.15}
+  h1 span{color:var(--accent)}
+  .sub{font-size:19px; color:#5b6b8c; max-width:720px; margin:0 auto}
+  .cta{margin-top:26px}
+  .btn{display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:14px 30px; border-radius:999px; font-size:17px; box-shadow:0 6px 18px rgba(255,107,53,.35)}
+  .btn.ghost{background:#fff; color:var(--accent); border:2px solid var(--accent); box-shadow:none; margin-left:10px}
+
+  section{padding:48px 0}
+  h2{font-size:30px; margin-bottom:8px}
+  .lead{color:#5b6b8c; margin-bottom:26px}
+
+  .videos{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+  .video-card{background:var(--card); border-radius:16px; overflow:hidden; box-shadow:0 8px 24px rgba(31,42,68,.08)}
+  .video-card .cap{padding:12px 16px; font-size:15px; font-weight:600}
+  .thumb{display:block; position:relative}
+  .thumb img{width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
+  .thumb::after{content:"▶"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:58px; height:58px; background:rgba(255,255,255,.93); color:#e11; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:24px; padding-left:5px;
+    box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .thumb:hover::after{background:#e11; color:#fff}
+
+  .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:26px}
+  .shot{border-radius:14px; overflow:hidden; aspect-ratio:16/9; box-shadow:0 6px 16px rgba(31,42,68,.10); background:#000}
+  .shot img{width:100%; height:100%; object-fit:cover; transform:scale(1.18) translate(3%,3%)} /* crop: прячет угол с водяным знаком */
+
+  .services{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+  .svc{background:var(--card); border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(31,42,68,.08); border-top:6px solid var(--accent2)}
+  .svc h3{font-size:21px; margin-bottom:10px}
+  .svc ul{margin:0 0 14px 18px; color:#41506e}
+  .price{font-weight:800; color:var(--accent); font-size:18px}
+
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; counter-reset:st}
+  .step{background:var(--card); border-radius:14px; padding:18px; box-shadow:0 6px 16px rgba(31,42,68,.08); position:relative; padding-top:44px}
+  .step::before{counter-increment:st; content:counter(st); position:absolute; top:12px; left:16px; width:26px; height:26px; background:var(--accent); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px}
+  .step b{display:block; margin-bottom:4px}
+
+  footer{background:#1f2a44; color:#cdd6ea; padding:40px 0; text-align:center; font-size:15px}
+  footer b{color:#fff; font-size:18px}
+  .contact-line{margin-top:10px}
+  .contact-line a{color:var(--accent2); text-decoration:none}
+  .ph{background:#2a3860; border-radius:6px; padding:2px 8px; color:#ffc93c}
+  .note{font-size:12px; color:#7f8db0; margin-top:14px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="badge">ПРИНИМАЮ ЗАКАЗЫ</span>
+  <h1>Детская 3D-анимация <span>с песнями</span> — под ключ</h1>
+  <p class="sub">Песня → анимация → готовый ролик. Работаю в стиле популярных
+  образовательных мультиков: ярко, добро, синхрон слов песни с действиями на экране.
+  Плюс монтаж Shorts/Reels и продуктовые видео для магазинов.</p>
+  <div class="cta">
+    <a class="btn" href="#contacts">Обсудить проект</a>
+    <a class="btn ghost" href="#services">Цены</a>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>Реальные работы</h2>
+  <p class="lead">Опубликованные эпизоды моего детского канала (можно проверить вживую).</p>
+  <div class="videos">
+    <div class="video-card">
+      <a class="thumb" href="https://youtu.be/GP5WLYBNCac" target="_blank">
+        <img src="https://i.ytimg.com/vi/GP5WLYBNCac/maxresdefault.jpg" alt="Учим цвета, часть 1"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/GP5WLYBNCac/hqdefault.jpg'">
+      </a>
+      <div class="cap">▶ «БУМИ учит цвета», часть 1 — полная серия</div>
+    </div>
+    <div class="video-card">
+      <a class="thumb" href="https://youtu.be/5Dn94ZSQRPs" target="_blank">
+        <img src="https://i.ytimg.com/vi/5Dn94ZSQRPs/maxresdefault.jpg" alt="Учим цвета, часть 2"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/5Dn94ZSQRPs/hqdefault.jpg'">
+      </a>
+      <div class="cap">▶ «БУМИ учит цвета», часть 2 — зелёный и оранжевый</div>
+    </div>
+    <div class="video-card">
+      <a class="thumb" href="https://youtu.be/trLmk2EbSe0" target="_blank">
+        <img src="https://i.ytimg.com/vi/trLmk2EbSe0/maxresdefault.jpg" alt="Колыбельная"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/trLmk2EbSe0/hqdefault.jpg'">
+      </a>
+      <div class="cap">▶ «Спи, мой БУМИ» — колыбельная 2:33, песня + анимация</div>
+    </div>
+  </div>
+  <div class="gallery">
+    <div class="shot"><img src="hero_chorus.jpg" alt="Песенка про цвета: шарики и герои"></div>
+    <div class="shot"><img src="hero_orange.jpg" alt="Персонаж на оранжевом шарике"></div>
+    <div class="shot"><img src="hero_green.jpg" alt="Зелёная серия"></div>
+    <div class="shot"><img src="hero_intro.jpg" alt="Жёлтый шарик и герои"></div>
+    <div class="shot"><img src="hero_confetti.jpg" alt="Финал с конфетти"></div>
+    <div class="shot"><img src="hero_row5.jpg" alt="Пять шариков в ряд"></div>
+    <div class="shot"><img src="hero_lullaby.jpg" alt="Колыбельная — герой спит"></div>
+    <div class="shot"><img src="hero_meadow.jpg" alt="БУМИ с шариками на поляне"></div>
+  </div>
+</section>
+
+<section class="wrap" id="services">
+  <h2>Услуги и пакеты</h2>
+  <p class="lead">Цена фиксируется до старта работы. Предоплата 50%.</p>
+  <div class="services">
+    <div class="svc">
+      <h3>🎵 Анимационный ролик с песней</h3>
+      <ul>
+        <li>Песня под ваш текст (или пишу сам) — студийное качество</li>
+        <li>3D-анимация, синхрон слов и действий на экране</li>
+        <li>2 раунда правок включены</li>
+        <li>1080p/4K, горизонталь или вертикаль</li>
+      </ul>
+      <p class="price">от $50 / от 3 500 ₽ / от 250 zł</p>
+      <p>Полный мультик 2–3 мин — от $350 / 19 000 ₽ / 1 600 zł</p>
+    </div>
+    <div class="svc">
+      <h3>📱 Шортсы из длинного видео</h3>
+      <ul>
+        <li>Отбор цепных моментов, умный кроп 9:16</li>
+        <li>Субтитры с подсветкой ключевых слов</li>
+        <li>Хук в первые 3 секунды</li>
+        <li>Пак 5 шт со скидкой</li>
+      </ul>
+      <p class="price">$10 / 600 ₽ / 45 zł за клип</p>
+      <p>Пак 5 шт — $45 / 2 500 ₽ / 200 zł</p>
+    </div>
+    <div class="svc">
+      <h3>🛒 Продуктовое видео</h3>
+      <ul>
+        <li>Сценарий: проблема → решение → выгода → призыв</li>
+        <li>Анимация товара, плашки, музыка без авторских рисков</li>
+        <li>Форматы под Instagram/TikTok/Etsy/Amazon</li>
+      </ul>
+      <p class="price">от $40 / 1 800 ₽ / 200 zł</p>
+      <p>30–40 с со сценарием — от $90 / 4 500 ₽ / 450 zł</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Как идёт работа</h2>
+  <div class="steps">
+    <div class="step"><b>Бриф 10 минут</b>5 вопросов о задаче, фиксируем цену и срок</div>
+    <div class="step"><b>Черновик песни/сценария</b>Вы слушаете и утверждаете ДО анимации</div>
+    <div class="step"><b>Анимация</b>Показываю первый готовый кусок на согласование</div>
+    <div class="step"><b>Финал и правки</b>2 раунда включены, список правок одним сообщением</div>
+    <div class="step"><b>Сдача</b>Файлы + права на финальный ролик, приглашаю за отзывом</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" id="contacts">
+    <b>Есть проект? Напишите — отвечаю в течение часа.</b>
+    <p class="contact-line">
+      Telegram: <span class="ph">@username</span> ·
+      Email: <span class="ph">your@email.com</span> ·
+      WhatsApp: <span class="ph">+48 ___ ___ ___</span>
+    </p>
+    <p class="note">Замените подчёркнутые контакты на свои. Страница-визитка BOOMI Studio.
+    Все персонажи в портфолио — оригинальные, права чистые.</p>
+  </div>
+</footer>
+
+</body>
+</html>
